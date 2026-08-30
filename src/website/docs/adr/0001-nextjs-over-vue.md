@@ -1,0 +1,3 @@
+# Use Next.js instead of Vue/Nuxt
+
+The site needed a framework choice between Next.js and Vue/Nuxt — the owner had no strong existing codebase in either. We picked **Next.js** because the site leans heavily on scroll-driven and path-based animation (the Scene Backdrop's plane, clouds, parallax) where the React ecosystem's animation libraries (Framer Motion, GSAP + React bindings) are the most mature, and because Netlify's official Next.js runtime is a well-trodden deployment path. This is worth recording because a reasonable reader could assume Vue was picked instead, since the owner explicitly considered it and had no prior lock-in to React.

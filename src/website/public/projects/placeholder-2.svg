@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="g2" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3b4252"/>
+      <stop offset="100%" stop-color="#8fb2c9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#g2)"/>
+  <circle cx="620" cy="140" r="70" fill="#D7E2EA" opacity="0.5"/>
+  <path d="M120 340 L500 340 L580 280 L620 292 L540 356 L700 364 L728 342 L744 352 L720 386 L540 392 L620 456 L588 468 L480 400 L120 392 Z" fill="#0C0C0C" opacity="0.55"/>
+  <text x="40" y="560" font-family="sans-serif" font-size="28" fill="#0C0C0C" opacity="0.6">PLACEHOLDER — Project 02</text>
+</svg>

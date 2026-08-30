@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+/* Manual dark mode: toggled by adding/removing `.dark` on <html>.
+   Falls back to the OS preference on first paint (see the inline script in layout.tsx). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #eaf3f8;
+  --foreground: #1c2430;
+  --surface: #ffffff;
+  --surface-muted: #dbe6ec;
+  --border: #c3d3dc;
+  --accent: #d76a3c;
+  --accent-foreground: #ffffff;
+  --heading-gradient: linear-gradient(180deg, #1c2430 0%, #4f6c85 100%);
+  /* Inverted relative to the current theme, for the numbered-list "punch" sections
+     (Experience, Education) that break the page's light/dark rhythm on purpose. */
+  --punch-background: #0c0c0c;
+  --punch-foreground: #d7e2ea;
+
+  /* isometric diorama — day palette */
+  --sky-top: #6ec6e8;
+  --sky-bottom: #d9f1e8;
+  --sun-moon: #ffd166;
+  --sun-moon-glow: rgba(255, 209, 102, 0.45);
+  --cloud: #ffffff;
+  --cloud-shadow: rgba(255, 255, 255, 0.5);
+  --hills: #7fb597;
+  --hills-far: #a3cdb2;
+  --runway: #3b4252;
+  --runway-marking: #f5f3ec;
+  --runway-light: #ffe066;
+  --terminal: #f0ede2;
+  --terminal-roof: #d76a3c;
+  --star-opacity: 0;
+
+  --font-sans: var(--font-kanit);
+  --font-mono: var(--font-geist-mono);
+}
+
+.dark {
+  --background: #0c0c0c;
+  --foreground: #d7e2ea;
+  --surface: #15161a;
+  --surface-muted: #1c1d22;
+  --border: #2a2c33;
+  --accent: #ef9469;
+  --accent-foreground: #1c1208;
+  --heading-gradient: linear-gradient(180deg, #646973 0%, #bbccd7 100%);
+  --punch-background: #ffffff;
+  --punch-foreground: #0c0c0c;
+
+  /* isometric diorama — night palette */
+  --sky-top: #0b1330;
+  --sky-bottom: #1c2b4a;
+  --sun-moon: #e8ecf5;
+  --sun-moon-glow: rgba(232, 236, 245, 0.25);
+  --cloud: #2a3550;
+  --cloud-shadow: rgba(10, 14, 24, 0.4);
+  --hills: #17233a;
+  --hills-far: #202f4c;
+  --runway: #060a12;
+  --runway-marking: #3a4256;
+  --runway-light: #ffd166;
+  --terminal: #1a2131;
+  --terminal-roof: #ef9469;
+  --star-opacity: 1;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-punch: var(--punch-background);
+  --color-punch-foreground: var(--punch-foreground);
+  --font-sans: var(--font-kanit);
+  --font-mono: var(--font-geist-mono);
+}
+
+.hero-heading {
+  background: var(--heading-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-10%);
+  }
+  to {
+    transform: translateX(10%);
+  }
+}
+
+@keyframes fly-across {
+  0% {
+    transform: translate(-15%, 10%) rotate(-3deg);
+  }
+  50% {
+    transform: translate(50%, -6%) rotate(-1deg);
+  }
+  100% {
+    transform: translate(115%, 4%) rotate(-3deg);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Like `twinkle`, but scaled by --star-opacity so stars fully disappear in daylight
+   instead of the animation's own opacity keyframes overriding that variable. */
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: calc(var(--star-opacity) * 0.2);
+  }
+  50% {
+    opacity: var(--star-opacity);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
